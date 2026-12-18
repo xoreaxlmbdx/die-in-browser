@@ -15,7 +15,7 @@ RUN apk add --no-cache \
     bash
 
 # Clones DIE
-RUN git clone --recursive --branch 3.21 https://github.com/horsicq/DIE-engine.git
+RUN git clone --recursive --branch 4.0.0 https://github.com/horsicq/DIE-engine.git
 
 WORKDIR /DIE-engine
 
