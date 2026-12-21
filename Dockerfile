@@ -15,7 +15,7 @@ RUN apk add --no-cache \
     bash
 
 # Clones DIE
-RUN git clone --recursive --branch 4.0.0 https://github.com/horsicq/DIE-engine.git
+RUN git clone --recursive --branch 3.21 https://github.com/horsicq/DIE-engine.git
 
 WORKDIR /DIE-engine
 
@@ -43,7 +43,7 @@ COPY scripts/run_diec.sh /build
 
 # --- Stage 2. Builds Buildroot.
 
-FROM debian:bullseye AS buildroot
+FROM debian:trixie AS buildroot
 
 # Copy v86 buildroot board config into image
 COPY ./buildroot-v86 /buildroot-v86
@@ -92,7 +92,7 @@ RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y && \
     PATH="${HOME}/.cargo/bin:${PATH}" rustup target add wasm32-unknown-unknown
 
 # Clones v86
-RUN git clone --revision=f7011b0fc46c980f44834d490d4d444b65bec0b5 https://github.com/copy/v86.git
+RUN git clone --revision=3d290f2fcdde31e41a70374fc87fc6ba19bc6849 https://github.com/copy/v86.git
 
 WORKDIR /v86
 
@@ -111,7 +111,7 @@ FROM node:bullseye AS initial-state
 WORKDIR /v86
 
 COPY --from=v86-builder /v86_build /v86
-COPY --from=buildroot /build/rootfs.cpio /build/bzImage /build/licenses.tar.gz /v86
+COPY --from=buildroot /build/rootfs.cpio /build/bzImage /build/licenses.tar.gz /v86/
 
 RUN apt-get update && \
     apt-get install -y zstd && \
